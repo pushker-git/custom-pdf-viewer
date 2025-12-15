@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1200px;
+            height: 630px;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Decorative elements */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.3), rgba(233, 69, 96, 0.05));
+            filter: blur(60px);
+        }
+
+        .circle-1 {
+            width: 500px;
+            height: 500px;
+            top: -200px;
+            right: -100px;
+        }
+
+        .circle-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -150px;
+            left: -100px;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.3), rgba(79, 172, 254, 0.05));
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            padding: 60px 80px;
+            gap: 60px;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid rgba(233, 69, 96, 0.4);
+            color: #e94560;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: fit-content;
+            margin-bottom: 30px;
+        }
+
+        .badge::before {
+            content: "🔥";
+        }
+
+        .headline {
+            font-size: 64px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .headline .highlight {
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .description {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .cta-button::after {
+            content: "→";
+            font-size: 20px;
+        }
+
+        .visual {
+            flex: 0 0 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .discount-box {
+            width: 320px;
+            height: 320px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-5deg);
+            box-shadow: 0 30px 80px rgba(233, 69, 96, 0.5);
+            position: relative;
+        }
+
+        .discount-box::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 43px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+            z-index: -1;
+        }
+
+        .discount-value {
+            font-size: 120px;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+
+        .discount-label {
+            font-size: 28px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .brand {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border-radius: 8px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .footer p {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .footer p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+
+    <div class="container">
+        <div class="content">
+            <div class="badge">{{badge}}</div>
+            <h1 class="headline">
+                {{title}}<br>
+                <span class="highlight">{{subtitle}}</span>
+            </h1>
+            <p class="description">{{description}}</p>
+            <a class="cta-button">{{ctaText}}</a>
+        </div>
+
+        <div class="visual">
+            <div class="discount-box">
+                <div class="discount-value">{{discount}}</div>
+                <div class="discount-label">{{discountLabel}}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="brand">
+        <div class="brand-logo"></div>
+        {{brandName}}
+    </div>
+
+    <div class="footer">
+        <p>
+            Server running at: http://localhost:3000 ║
+            ║ ║
+            ║ Endpoints: ║
+            ║ • POST /api/render → Generate PNG thumbnail ║
+            ║ • POST /api/render/base64→ Get as base64 string ║
+            ║ • GET /api/presets → List dimension presets ║
+            ║ • GET /api/templates → List built-in templates ║
+            ║ • GET /api/health → Health check
+        </p>
+        <p>
+            Server running at: http://localhost:3000 ║
+            ║ ║
+            ║ Endpoints: ║
+            ║ • POST /api/render → Generate PNG thumbnail ║
+            ║ • POST /api/render/base64→ Get as base64 string ║
+            ║ • GET /api/presets → List dimension presets ║
+            ║ • GET /api/templates → List built-in templates ║
+            ║ • GET /api/health → Health check
+        </p>
+        <p>
+            Server running at: http://localhost:3000 ║
+            ║ ║
+            ║ Endpoints: ║
+            ║ • POST /api/render → Generate PNG thumbnail ║
+            ║ • POST /api/render/base64→ Get as base64 string ║
+            ║ • GET /api/presets → List dimension presets ║
+            ║ • GET /api/templates → List built-in templates ║
+            ║ • GET /api/health → Health check
+        </p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1080px;
+            height: 1080px;
+            font-family: 'DM Sans', sans-serif;
+            overflow: hidden;
+            position: relative;
+
+            background: {
+                    {
+                    backgroundColor
+                }
+            }
+
+            ;
+        }
+
+        /* Subtle texture */
+        .texture {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 100px;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 200px;
+
+            color: {
+                    {
+                    accentColor
+                }
+            }
+
+            ;
+            opacity: 0.15;
+            line-height: 0.8;
+            position: absolute;
+            top: 60px;
+            left: 80px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 500;
+
+            color: {
+                    {
+                    textColor
+                }
+            }
+
+            ;
+            line-height: 1.4;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .author-section {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+
+            background: linear-gradient(135deg, {
+                    {
+                    accentColor
+                }
+            }
+
+            , {
+                {
+                accentColorLight
+            }
+        });
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display',
+        serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: white;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .author-name {
+            font-size: 26px;
+            font-weight: 500;
+
+            color: {
+                    {
+                    textColor
+                }
+            }
+
+            ;
+        }
+
+        .author-title {
+            font-size: 18px;
+
+            color: {
+                    {
+                    textColorMuted
+                }
+            }
+
+            ;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+
+            background: {
+                    {
+                    accentColor
+                }
+            }
+
+            ;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 500;
+
+            color: {
+                    {
+                    textColorMuted
+                }
+            }
+
+            ;
+        }
+
+        .decorative-line {
+            width: 120px;
+            height: 4px;
+
+            background: linear-gradient(90deg, {
+                    {
+                    accentColor
+                }
+            }
+
+            , transparent);
+        border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="texture"></div>
+
+    <div class="container">
+        <div class="quote-mark">"</div>
+
+        <div class="main-content">
+            <p class="quote">{{quote}}</p>
+
+            <div class="author-section">
+                <div class="author-avatar">{{authorInitial}}</div>
+                <div class="author-info">
+                    <div class="author-name">{{authorName}}</div>
+                    <div class="author-title">{{authorTitle}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="brand">
+                <div class="brand-logo">{{brandInitial}}</div>
+                <div class="brand-name">{{brandName}}</div>
+            </div>
+            <div class="decorative-line"></div>
+        </div>
+    </div>
+</body>
+
+</html>
+
